@@ -208,7 +208,7 @@ export const eventsPageContent: Record<
         summary:
           'Kolmen ruokalajin illallinen, livemusiikkia ja uudenvuodenaaton tanssiaiset.',
         detail:
-          'Ota uusi vuosi vastaan kolmen ruokalajin illallisen, elävän jazzmusiikin ja juhlatanssien merkeissä historiallisen Svenska Klubbenin tiloissa.',
+          'Ota uusi vuosi vastaan kolmen ruokalajin illallisen, livejazzin ja juhlatanssien merkeissä historiallisen Svenska Klubbenin tiloissa.',
         programme: {
           label: 'Illan ohjelma',
           entries: [
@@ -222,8 +222,7 @@ export const eventsPageContent: Record<
             },
             {
               time: '19.30',
-              description:
-                'Kolmen ruokalajin illallinen ja elävää jazzmusiikkia',
+              description: 'Kolmen ruokalajin illallinen ja livejazzia',
             },
             {
               time: '22.45',

@@ -3,7 +3,12 @@ import { BookingInformationModal } from '@/components/booking-information-modal'
 import { EventMenu } from '@/components/event-menu';
 import { EventAction } from '@/components/events-list';
 import type { EdnaEvent } from '@/lib/events';
-import type { Locale } from '@/lib/i18n';
+import { localizedPath, type Locale } from '@/lib/i18n';
+
+const membershipLinkLabel: Record<Locale, string> = {
+  en: 'Discover Membership',
+  fi: 'Tutustu jäsenyyteen',
+};
 
 export function EventDetail({
   event,
@@ -73,6 +78,12 @@ export function EventDetail({
           <section className="event-detail__support-block event-detail__support-block--members">
             <h3>{event.memberBenefit.label}</h3>
             <p>{event.memberBenefit.description}</p>
+            <a
+              className="event-detail__membership-link"
+              href={localizedPath(locale, 'members')}
+            >
+              {membershipLinkLabel[locale]} <span aria-hidden="true">→</span>
+            </a>
           </section>
         ) : null}
 

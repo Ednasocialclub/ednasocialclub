@@ -1,7 +1,7 @@
 'use client';
 
-import { useEffect, useId, useRef, useState } from 'react';
-import type { Locale } from '@/lib/i18n';
+import { useEffect, useId, useRef, useState, type ReactNode } from 'react';
+import { localizedPath, type Locale } from '@/lib/i18n';
 
 const bookingInformationCopy = {
   en: {
@@ -49,6 +49,39 @@ const bookingInformationCopy = {
   }
 >;
 
+const giftInformationCopy = {
+  en: {
+    trigger: 'Give as a Gift',
+    title: 'Give Edna Winter Ball as a Gift',
+    close: 'Close gift information',
+    beforeContact:
+      'Purchase a Winter Ball ticket and ',
+    contact: 'contact us',
+    afterContact:
+      ' after booking to receive your complimentary digital gift card. We can personalise it with the recipient’s name, your own name and a personal message of your choice.',
+  },
+  fi: {
+    trigger: 'Anna lahjaksi',
+    title: 'Anna Edna Winter Ball lahjaksi',
+    close: 'Sulje lahjakortin tiedot',
+    beforeContact:
+      'Osta lippu Winter Balliin ja ',
+    contact: 'ota meihin yhteyttä',
+    afterContact:
+      ' lipunoston jälkeen, niin saat veloituksetta digitaalisen lahjakortin. Personoimme lahjakortin saajan ja antajan nimillä sekä haluamallasi henkilökohtaisella tervehdyksellä.',
+  },
+} satisfies Record<
+  Locale,
+  {
+    trigger: string;
+    title: string;
+    close: string;
+    beforeContact: string;
+    contact: string;
+    afterContact: string;
+  }
+>;
+
 const focusableSelector =
   'a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])';
 const closingDuration = 220;
@@ -65,8 +98,19 @@ function EmailLinkedText({ text }: { text: string }) {
   );
 }
 
-export function BookingInformationModal({ locale }: { locale: Locale }) {
-  const copy = bookingInformationCopy[locale];
+function InformationModal({
+  trigger,
+  title,
+  closeLabel,
+  children,
+  titleStyle = 'label',
+}: {
+  trigger: string;
+  title: string;
+  closeLabel: string;
+  children: (descriptionId: string, titleId: string) => ReactNode;
+  titleStyle?: 'label' | 'heading';
+}) {
   const dialogRef = useRef<HTMLDialogElement>(null);
   const triggerRef = useRef<HTMLButtonElement>(null);
   const closeButtonRef = useRef<HTMLButtonElement>(null);
@@ -167,7 +211,7 @@ export function BookingInformationModal({ locale }: { locale: Locale }) {
         onClick={openModal}
         aria-haspopup="dialog"
       >
-        {copy.trigger}
+        {trigger}
       </button>
 
       <dialog
@@ -192,20 +236,47 @@ export function BookingInformationModal({ locale }: { locale: Locale }) {
             className="booking-information__close"
             type="button"
             onClick={closeModal}
-            aria-label={copy.close}
+            aria-label={closeLabel}
           >
             <span aria-hidden="true">×</span>
           </button>
 
           <div className="booking-information__content">
-            <h2 className="booking-information__title" id={titleId}>
-              {copy.title}
+            <h2
+              className={
+                titleStyle === 'heading'
+                  ? 'booking-information__title booking-information__title--heading'
+                  : 'booking-information__title'
+              }
+              id={titleId}
+            >
+              {title}
             </h2>
+            {children(descriptionId, titleId)}
+          </div>
+        </div>
+      </dialog>
+    </>
+  );
+}
 
+export function BookingInformationModal({ locale }: { locale: Locale }) {
+  const bookingCopy = bookingInformationCopy[locale];
+  const giftCopy = giftInformationCopy[locale];
+
+  return (
+    <div className="event-information-links">
+      <InformationModal
+        trigger={bookingCopy.trigger}
+        title={bookingCopy.title}
+        closeLabel={bookingCopy.close}
+      >
+        {(descriptionId, titleId) => (
+          <>
             <section aria-labelledby={`${titleId}-terms`}>
-              <h3 id={`${titleId}-terms`}>{copy.termsTitle}</h3>
+              <h3 id={`${titleId}-terms`}>{bookingCopy.termsTitle}</h3>
               <div id={descriptionId}>
-                {copy.terms.map((paragraph, index) => (
+                {bookingCopy.terms.map((paragraph, index) => (
                   <p key={paragraph}>
                     {index === 1 ? (
                       <EmailLinkedText text={paragraph} />
@@ -218,14 +289,33 @@ export function BookingInformationModal({ locale }: { locale: Locale }) {
             </section>
 
             <section aria-labelledby={`${titleId}-dietary`}>
-              <h3 id={`${titleId}-dietary`}>{copy.dietaryTitle}</h3>
+              <h3 id={`${titleId}-dietary`}>{bookingCopy.dietaryTitle}</h3>
               <p>
-                <EmailLinkedText text={copy.dietary} />
+                <EmailLinkedText text={bookingCopy.dietary} />
               </p>
             </section>
-          </div>
-        </div>
-      </dialog>
-    </>
+          </>
+        )}
+      </InformationModal>
+
+      <span className="event-information-links__separator" aria-hidden="true">
+        ·
+      </span>
+
+      <InformationModal
+        trigger={giftCopy.trigger}
+        title={giftCopy.title}
+        closeLabel={giftCopy.close}
+        titleStyle="heading"
+      >
+        {(descriptionId) => (
+          <p id={descriptionId}>
+            {giftCopy.beforeContact}
+            <a href={localizedPath(locale, 'contact')}>{giftCopy.contact}</a>
+            {giftCopy.afterContact}
+          </p>
+        )}
+      </InformationModal>
+    </div>
   );
 }

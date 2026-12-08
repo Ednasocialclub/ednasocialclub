@@ -1099,7 +1099,7 @@ button {
   margin-top: 0;
 }
 
-.event-detail__actions .booking-information__trigger {
+.event-detail__actions .event-information-links {
   margin-top: 0.8rem;
 }
 
@@ -1200,6 +1200,16 @@ button {
   font-weight: 400;
   line-height: 1.65;
   opacity: 0.9;
+}
+
+.event-detail__membership-link {
+  display: inline-block;
+  margin-top: 0.55rem;
+  font-size: 0.82rem;
+  line-height: 1.5;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.22em;
 }
 
 .event-detail__support .event-menu {
@@ -1455,6 +1465,24 @@ button {
   text-underline-offset: 0.22em;
 }
 
+.event-information-links {
+  display: flex;
+  width: fit-content;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 0.15rem 0.55rem;
+}
+
+.event-information-links .booking-information__trigger {
+  margin-top: 0;
+}
+
+.event-information-links__separator {
+  font-size: 0.78rem;
+  line-height: 1.5;
+  opacity: 0.55;
+}
+
 body.booking-modal-open {
   overflow: hidden;
 }
@@ -1534,6 +1562,14 @@ body.booking-modal-open {
   font-weight: 400;
   letter-spacing: 0.14em;
   line-height: 1.4;
+}
+
+.booking-information .booking-information__content h2.booking-information__title--heading {
+  margin-bottom: 1.25rem;
+  font-family: var(--font-serif);
+  font-size: clamp(1.3rem, 3vw, 1.65rem);
+  letter-spacing: -0.015em;
+  line-height: 1.2;
 }
 
 .booking-information__content section + section {
@@ -2899,8 +2935,9 @@ a.event-entry__cta:hover .event-entry__arrow {
     font-size: clamp(1.75rem, 7.5vw, 2.4rem);
   }
 
-  .events-page .booking-information__trigger {
+  .events-page .event-information-links {
     margin: 0.75rem auto 0;
+    justify-content: center;
   }
 
   .events-page .event-menu {
