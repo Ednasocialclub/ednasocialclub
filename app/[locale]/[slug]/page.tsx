@@ -335,7 +335,13 @@ function PartnershipsPage({ locale }: { locale: Locale }) {
   );
 }
 
-function ContactPage({ locale }: { locale: Locale }) {
+function ContactPage({
+  locale,
+  preselectGiftCard = false,
+}: {
+  locale: Locale;
+  preselectGiftCard?: boolean;
+}) {
   const copy = siteCopy[locale].pages.contact;
 
   return (
@@ -370,7 +376,9 @@ function ContactPage({ locale }: { locale: Locale }) {
               <select
                 id="contact-enquiry-type"
                 name="Enquiry type"
-                defaultValue=""
+                defaultValue={
+                  preselectGiftCard ? copy.form.giftCardEnquiry : ''
+                }
                 required
               >
                 <option value="" disabled>
@@ -569,7 +577,11 @@ function PrivacyPage({ locale }: { locale: Locale }) {
   );
 }
 
-function renderPage(route: ContentRoute, locale: Locale): ReactNode {
+function renderPage(
+  route: ContentRoute,
+  locale: Locale,
+  preselectGiftCard = false,
+): ReactNode {
   switch (route) {
     case 'about':
       return <AboutPage locale={locale} />;
@@ -582,7 +594,12 @@ function renderPage(route: ContentRoute, locale: Locale): ReactNode {
     case 'partnerships':
       return <PartnershipsPage locale={locale} />;
     case 'contact':
-      return <ContactPage locale={locale} />;
+      return (
+        <ContactPage
+          locale={locale}
+          preselectGiftCard={preselectGiftCard}
+        />
+      );
     case 'privacy':
       return <PrivacyPage locale={locale} />;
   }
@@ -628,10 +645,15 @@ export async function generateMetadata({
 
 export default async function ContentPage({
   params,
+  searchParams,
 }: {
   params: Promise<{ locale: string; slug: string }>;
+  searchParams: Promise<Record<string, string | string[] | undefined>>;
 }) {
-  const { locale: candidate, slug } = await params;
+  const [{ locale: candidate, slug }, query] = await Promise.all([
+    params,
+    searchParams,
+  ]);
   if (!isLocale(candidate)) notFound();
 
   const locale: Locale = candidate;
@@ -640,7 +662,9 @@ export default async function ContentPage({
 
   return (
     <SiteShell locale={locale}>
-      <main id="top">{renderPage(route, locale)}</main>
+      <main id="top">
+        {renderPage(route, locale, query.enquiry === 'gift-card')}
+      </main>
     </SiteShell>
   );
 }

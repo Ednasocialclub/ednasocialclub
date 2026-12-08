@@ -311,7 +311,9 @@ export function BookingInformationModal({ locale }: { locale: Locale }) {
         {(descriptionId) => (
           <p id={descriptionId}>
             {giftCopy.beforeContact}
-            <a href={localizedPath(locale, 'contact')}>{giftCopy.contact}</a>
+            <a href={`${localizedPath(locale, 'contact')}?enquiry=gift-card`}>
+              {giftCopy.contact}
+            </a>
             {giftCopy.afterContact}
           </p>
         )}
