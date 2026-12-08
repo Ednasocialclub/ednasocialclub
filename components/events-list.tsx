@@ -1,7 +1,4 @@
 import type { EdnaEvent } from '@/lib/events';
-import type { Locale } from '@/lib/i18n';
-import { BookingInformationModal } from '@/components/booking-information-modal';
-
 function EventTitle({ event }: { event: EdnaEvent }) {
   if (!event.detailUrl) return <h2>{event.title}</h2>;
 
@@ -12,7 +9,7 @@ function EventTitle({ event }: { event: EdnaEvent }) {
   );
 }
 
-function EventAction({ event }: { event: EdnaEvent }) {
+export function EventAction({ event }: { event: EdnaEvent }) {
   if (!event.cta) return null;
 
   const className =
@@ -54,14 +51,10 @@ function EventAction({ event }: { event: EdnaEvent }) {
 export function EventsList({
   events,
   compact = false,
-  showDetails = false,
-  bookingInformationLocale,
   secondaryAction,
 }: {
   events: EdnaEvent[];
   compact?: boolean;
-  showDetails?: boolean;
-  bookingInformationLocale?: Locale;
   secondaryAction?: { label: string; href: string };
 }) {
   return (
@@ -70,44 +63,12 @@ export function EventsList({
     >
       {events.map((event) => (
         <article className="event-entry" key={event.id}>
-          {showDetails ? (
-            <>
-              <EventTitle event={event} />
-              <time dateTime={event.date.iso}>{event.date.label}</time>
-            </>
-          ) : (
-            <>
-              <time dateTime={event.date.iso}>{event.date.label}</time>
-              <EventTitle event={event} />
-            </>
-          )}
+          <time dateTime={event.date.iso}>{event.date.label}</time>
+          <EventTitle event={event} />
           <p>{event.description}</p>
-          {!showDetails ? (
-            <p className="event-entry__summary">{event.summary}</p>
-          ) : null}
-          {showDetails && event.detail ? (
-            <p className="event-entry__detail">{event.detail}</p>
-          ) : null}
-          {showDetails && event.dressCode ? (
-            <div className="event-entry__dress-code">
-              <h3>{event.dressCode.label}</h3>
-              <p className="event-entry__dress-code-title">
-                {event.dressCode.title}
-              </p>
-              <p>{event.dressCode.description}</p>
-            </div>
-          ) : null}
-          {showDetails && event.memberBenefit ? (
-            <div className="event-entry__member-benefit">
-              <h3>{event.memberBenefit.label}</h3>
-              <p>{event.memberBenefit.description}</p>
-            </div>
-          ) : null}
-          {showDetails && event.status ? (
-            <p className="event-entry__status">{event.status}</p>
-          ) : null}
+          <p className="event-entry__summary">{event.summary}</p>
           <EventAction event={event} />
-          {!showDetails && secondaryAction ? (
+          {secondaryAction ? (
             <a
               className="text-link text-link--light event-entry__details-link"
               href={secondaryAction.href}
@@ -118,9 +79,6 @@ export function EventsList({
                 aria-hidden="true"
               />
             </a>
-          ) : null}
-          {showDetails && bookingInformationLocale ? (
-            <BookingInformationModal locale={bookingInformationLocale} />
           ) : null}
         </article>
       ))}

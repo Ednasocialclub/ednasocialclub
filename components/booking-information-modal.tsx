@@ -21,7 +21,7 @@ const bookingInformationCopy = {
       'Please email any dietary requirements or allergies to contact@ednasocialclub.com by 21 December 2026, including the name of the guest they apply to.',
   },
   fi: {
-    trigger: 'Lipputiedot',
+    trigger: 'Varausinfo',
     title: 'LIPPUTIEDOT',
     close: 'Sulje lipputiedot',
     termsTitle: 'Peruutus- ja lippuehdot',

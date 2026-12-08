@@ -10,9 +10,32 @@ export type EdnaEvent = {
     iso: string;
     label: string;
   };
+  detailDateLabel?: string;
+  occasionLabel?: string;
   description: string;
   summary: string;
   detail?: string;
+  programme?: {
+    label: string;
+    entries: Array<{
+      time: string;
+      description: string;
+    }>;
+    note: string;
+  };
+  menu?: {
+    label: string;
+    courses: Array<{
+      title: string;
+      dishes: Array<{
+        title: string;
+        description?: string;
+        dietary: string;
+      }>;
+      alternateLabel?: string;
+    }>;
+    note?: string;
+  };
   dressCode?: {
     label: string;
     title: string;
@@ -71,10 +94,85 @@ export const eventsPageContent: Record<
         id: 'edna-winter-ball-2026',
         title: 'Edna Winter Ball',
         date: { iso: '2026-12-31', label: '31 December 2026' },
+        detailDateLabel: '31 December 2026',
+        occasionLabel: 'New Year’s Eve',
         description: 'Svenska Klubben, Helsinki',
         summary: 'Dinner, live music and dancing to welcome the New Year.',
         detail:
-          'The evening begins with welcome drinks, followed by a three-course dinner served at long tables with live music. After dinner, live music accompanies the dancing into midnight, followed by the New Year countdown and celebrations until 02:00.',
+          'Welcome the New Year with a three-course dinner, live jazz and ballroom dancing in the historic setting of Svenska Klubben.',
+        programme: {
+          label: 'Programme',
+          entries: [
+            {
+              time: '18:30',
+              description: 'Members’ welcome drinks',
+            },
+            {
+              time: '19:00',
+              description: 'Welcome toast for all guests',
+            },
+            {
+              time: '19:30',
+              description: 'Three-course dinner & live jazz',
+            },
+            {
+              time: '22:45',
+              description: 'Live music & ballroom dancing',
+            },
+            {
+              time: '00:00',
+              description:
+                'Midnight countdown & views of Helsinki’s fireworks',
+            },
+            {
+              time: '00:15–02:00',
+              description: 'Dancing continues',
+            },
+          ],
+          note: 'A professional ballroom dance instructor will be present. No previous dance experience required.',
+        },
+        menu: {
+          label: 'Menu',
+          courses: [
+            {
+              title: 'Starter',
+              dishes: [
+                {
+                  title:
+                    'Toast Skagen with shrimp, butter-toasted bread, dill and whitefish roe',
+                  dietary: 'Lactose-free / Gluten-free',
+                },
+              ],
+            },
+            {
+              title: 'Main Course',
+              dishes: [
+                {
+                  title:
+                    'Pan-fried pike-perch with roasted Jerusalem artichoke, brown butter sauce, fermented cabbage and dill',
+                  dietary: 'Lactose-free / Gluten-free',
+                },
+                {
+                  title:
+                    'Slow-braised celeriac with beluga lentils, celeriac purée, lingonberry sauce and roasted onion',
+                  dietary: 'Vegan',
+                },
+              ],
+              alternateLabel: 'or',
+            },
+            {
+              title: 'Dessert',
+              dishes: [
+                {
+                  title: 'Gâteau à l’Orange',
+                  description:
+                    'Orange and almond cake with saffron, mascarpone crème Chantilly and Cointreau syrup infused with lemon and thyme',
+                  dietary: 'Lactose-free / Gluten-free',
+                },
+              ],
+            },
+          ],
+        },
         dressCode: {
           label: 'Dress Code',
           title: 'Black Tie',
@@ -82,7 +180,7 @@ export const eventsPageContent: Record<
             'Tuxedo for men and floor-length evening gown for women.',
         },
         memberBenefit: {
-          label: 'For Edna Members',
+          label: 'Member Benefits',
           description:
             'Early access and a private Members’ Room with refreshments throughout the evening.',
         },
@@ -104,20 +202,97 @@ export const eventsPageContent: Record<
         id: 'edna-winter-ball-2026',
         title: 'Edna Winter Ball',
         date: { iso: '2026-12-31', label: '31.12.2026' },
+        detailDateLabel: '31.12.2026',
+        occasionLabel: 'Uudenvuodenaatto',
         description: 'Svenska Klubben, Helsinki',
         summary:
           'Kolmen ruokalajin illallinen, livemusiikkia ja uudenvuodenaaton tanssiaiset.',
         detail:
-          'Ilta alkaa tervetuliaisjuomilla, jonka jälkeen nautitaan kolmen ruokalajin illallinen pitkissä pöydissä livemusiikin säestyksellä. Illallisen jälkeen tanssiaiset jatkuvat livemusiikin säestyksellä kohti keskiyötä. Uusi vuosi otetaan vastaan yhteisellä lähtölaskennalla, ja juhlat jatkuvat klo 02.00 saakka.',
+          'Ota uusi vuosi vastaan kolmen ruokalajin illallisen, elävän jazzmusiikin ja juhlatanssien merkeissä historiallisen Svenska Klubbenin tiloissa.',
+        programme: {
+          label: 'Illan ohjelma',
+          entries: [
+            {
+              time: '18.30',
+              description: 'Jäsenten alkumalja',
+            },
+            {
+              time: '19.00',
+              description: 'Alkumalja kaikille vieraille',
+            },
+            {
+              time: '19.30',
+              description:
+                'Kolmen ruokalajin illallinen ja elävää jazzmusiikkia',
+            },
+            {
+              time: '22.45',
+              description: 'Livemusiikkia ja juhlatansseja',
+            },
+            {
+              time: '00.00',
+              description:
+                'Vuodenvaihteen juhlistaminen ja näkymät Helsingin ilotulituksiin',
+            },
+            {
+              time: '00.15–02.00',
+              description: 'Tanssi jatkuu',
+            },
+          ],
+          note: 'Paikalla on ammattitaitoinen tanssiopettaja. Aiempaa tanssikokemusta ei tarvita.',
+        },
+        menu: {
+          label: 'Menu',
+          courses: [
+            {
+              title: 'Alkuruoka',
+              dishes: [
+                {
+                  title:
+                    'Toast Skagen katkaravuilla, voissa paahdettua leipää, tilliä ja siianmätiä',
+                  dietary: '(L/G)',
+                },
+              ],
+            },
+            {
+              title: 'Pääruoka',
+              dishes: [
+                {
+                  title:
+                    'Paistettua kuhaa, paahdettua maa-artisokkaa, ruskeavoikastiketta, fermentoitua kaalia ja tilliä',
+                  dietary: '(L/G)',
+                },
+                {
+                  title:
+                    'Pitkään haudutettua selleriä, belugalinssejä, selleripyreetä, puolukkakastiketta ja paahdettua sipulia',
+                  dietary: '(V)',
+                },
+              ],
+              alternateLabel: 'tai',
+            },
+            {
+              title: 'Jälkiruoka',
+              dishes: [
+                {
+                  title: 'Gâteau à l’orange',
+                  description:
+                    'Appelsiini-mantelikakkua sahramilla, mascarpone-crème Chantillyä sekä sitruunalla ja timjamilla maustettua Cointreau-siirappia',
+                  dietary: '(L/G)',
+                },
+              ],
+            },
+          ],
+          note: 'L = laktoositon, G = gluteeniton, V = vegaaninen.',
+        },
         dressCode: {
           label: 'Pukukoodi',
           title: 'Black Tie',
-          description: 'Miehille smokki ja naisille täyspitkä iltapuku.',
+          description: 'Smokki miehille ja täyspitkä iltapuku naisille.',
         },
         memberBenefit: {
-          label: 'Edna Members Clubin jäsenille',
+          label: 'Jäsenedut',
           description:
-            'Aikaisempi sisäänpääsy sekä yksityinen Members’ Room virvokkeineen illan ajan.',
+            'Sisäänpääsy ennen muita vieraita sekä yksityinen jäsenhuone, jossa on tarjoiluja koko illan ajan.',
         },
         detailUrl: null,
         cta: ticketCta('Osta liput', eventTicketUrls.winterBall),

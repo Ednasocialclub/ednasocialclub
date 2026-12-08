@@ -4,7 +4,7 @@ import { notFound } from 'next/navigation';
 import type { ReactNode } from 'react';
 import { AboutPillars, type AboutPillar } from '@/components/about-pillars';
 import { CollaborationGallery } from '@/components/collaboration-gallery';
-import { EventsList } from '@/components/events-list';
+import { EventDetail } from '@/components/event-detail';
 import { SiteShell } from '@/components/site-shell';
 import { eventsPageContent } from '@/lib/events';
 import {
@@ -200,6 +200,7 @@ function MembersPage({ locale }: { locale: Locale }) {
 
 function EventsPage({ locale }: { locale: Locale }) {
   const copy = eventsPageContent[locale];
+  const event = copy.events[0];
 
   return (
     <section className="events-page">
@@ -207,26 +208,24 @@ function EventsPage({ locale }: { locale: Locale }) {
         <header className="events-page__header reveal">
           <h1>{copy.title}</h1>
         </header>
-        <div className="events-page__layout">
-          <EventsList
-            events={copy.events}
-            compact
-            showDetails
-            bookingInformationLocale={locale}
-          />
-          <Image
-            className="events-page__image"
-            src="/edna-winter-ball-fireplace-guests-helsinki.jpg"
-            alt={
-              locale === 'fi'
-                ? 'Viisi juhlapukuista vierasta kohottamassa laseja punaisten nojatuolien ympärillä koristeellisen tumman puutakan edessä'
-                : 'Five elegantly dressed guests raising glasses around red armchairs in front of an ornate dark wood fireplace'
-            }
-            width="2000"
-            height="3000"
-            sizes="(max-width: 48rem) calc(100vw - 2.5rem), 43vw"
-          />
-        </div>
+        <EventDetail
+          event={event}
+          locale={locale}
+          media={
+            <Image
+              className="events-page__image"
+              src="/edna-winter-ball-fireplace-guests-helsinki.jpg"
+              alt={
+                locale === 'fi'
+                  ? 'Viisi juhlapukuista vierasta kohottamassa laseja punaisten nojatuolien ympärillä koristeellisen tumman puutakan edessä'
+                  : 'Five elegantly dressed guests raising glasses around red armchairs in front of an ornate dark wood fireplace'
+              }
+              width="2000"
+              height="3000"
+              sizes="(max-width: 48rem) calc(100vw - 2.5rem), 46vw"
+            />
+          }
+        />
         <p className="events-page__instagram">
           {copy.instagramNote.before}
           <a href={instagramUrl} target="_blank" rel="noopener noreferrer">
