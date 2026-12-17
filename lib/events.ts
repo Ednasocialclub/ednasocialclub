@@ -59,7 +59,7 @@ type EventKey = 'winterBall';
 
 // Event CTA destinations live here so ticket links stay consistent across the site.
 export const eventTicketUrls: Record<EventKey, string | null> = {
-  winterBall: 'https://buy.stripe.com/bJe4gzels62G99faBZ0Ba08',
+  winterBall: 'https://buy.stripe.com/4gM9ATcdkcr4gBHbG30Ba0a',
 };
 
 function ticketCta(label: string, url: string | null): EdnaEvent['cta'] {
