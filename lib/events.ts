@@ -105,28 +105,28 @@ export const eventsPageContent: Record<
           entries: [
             {
               time: '18:30',
-              description: 'Members’ welcome drinks',
+              description: 'Members’ cocktail hour',
             },
             {
               time: '19:00',
-              description: 'Welcome toast for all guests',
+              description: 'Doors and welcome toast',
             },
             {
               time: '19:30',
-              description: 'Three-course dinner & live jazz',
+              description: 'Three-course dinner and live jazz',
             },
             {
-              time: '22:45',
-              description: 'Live music & ballroom dancing',
+              time: '22:15',
+              description:
+                'The ball begins: a performance by Brianna Desmond, live jazz and dancing',
             },
             {
               time: '00:00',
-              description:
-                'Midnight countdown & views of Helsinki’s fireworks',
+              description: 'Countdown to 2027',
             },
             {
-              time: '00:15–02:00',
-              description: 'Dancing continues',
+              time: '02:00',
+              description: 'Until the next one',
             },
           ],
           note: 'A professional ballroom dance instructor will be present. No previous dance experience required.',
@@ -214,28 +214,28 @@ export const eventsPageContent: Record<
           entries: [
             {
               time: '18.30',
-              description: 'Jäsenten alkumalja',
+              description: 'Jäsenten cocktailhetki',
             },
             {
               time: '19.00',
-              description: 'Alkumalja kaikille vieraille',
+              description: 'Ovet avautuvat ja alkumalja',
             },
             {
               time: '19.30',
               description: 'Kolmen ruokalajin illallinen ja livejazzia',
             },
             {
-              time: '22.45',
-              description: 'Livemusiikkia ja juhlatansseja',
+              time: '22.15',
+              description:
+                'Tanssiaiset alkavat: Brianna Desmondin esitys, livejazzia ja tanssia',
             },
             {
               time: '00.00',
-              description:
-                'Vuodenvaihteen juhlistaminen ja näkymät Helsingin ilotulituksiin',
+              description: 'Vuodenvaihde ja vuosi 2027',
             },
             {
-              time: '00.15–02.00',
-              description: 'Tanssi jatkuu',
+              time: '02.00',
+              description: 'Ilta päättyy',
             },
           ],
           note: 'Paikalla on ammattitaitoinen tanssiopettaja. Aiempaa tanssikokemusta ei tarvita.',
