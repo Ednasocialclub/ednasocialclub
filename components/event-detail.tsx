@@ -43,7 +43,7 @@ export function EventDetail({
 
       <div className="event-detail__actions">
         <EventAction event={event} />
-        <BookingInformationModal locale={locale} />
+        {event.cta?.state === 'active' && <BookingInformationModal locale={locale} />}
       </div>
 
       {event.programme ? (

@@ -327,7 +327,7 @@ button {
   color: var(--wine);
 }
 
-.button--ivory:hover {
+.button--ivory:where(:not(.event-entry__status)):hover {
   background: transparent;
   color: var(--ivory);
 }
@@ -1440,14 +1440,6 @@ button {
   text-transform: uppercase;
 }
 
-.event-entry .event-entry__status {
-  margin-top: 1.75rem;
-  color: inherit;
-  font-size: 0.82rem;
-  letter-spacing: 0.05em;
-  opacity: 0.82;
-}
-
 .booking-information__trigger {
   display: block;
   width: fit-content;
@@ -1640,6 +1632,17 @@ a.event-entry__cta:hover .event-entry__arrow {
   gap: 0.55rem;
   width: fit-content;
   margin-top: 1.65rem;
+}
+
+.event-entry__status {
+  /* Match the original localized ticket controls without the arrow. */
+  width: 9.325rem;
+  padding-inline: 0;
+  cursor: default;
+}
+
+.event-entry__status:lang(fi) {
+  width: 8.8rem;
 }
 
 .event-entry__ticket-button:hover .event-entry__arrow {

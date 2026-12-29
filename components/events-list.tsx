@@ -10,6 +10,14 @@ function EventTitle({ event }: { event: EdnaEvent }) {
 }
 
 export function EventAction({ event }: { event: EdnaEvent }) {
+  if (event.status) {
+    return (
+      <span className="button button--ivory event-entry__ticket-button event-entry__status">
+        {event.status}
+      </span>
+    );
+  }
+
   if (!event.cta) return null;
 
   const className =

@@ -55,22 +55,6 @@ export type EdnaEvent = {
   } | null;
 };
 
-type EventKey = 'winterBall';
-
-// Event CTA destinations live here so ticket links stay consistent across the site.
-export const eventTicketUrls: Record<EventKey, string | null> = {
-  winterBall: 'https://buy.stripe.com/4gM9ATcdkcr4gBHbG30Ba0a',
-};
-
-function ticketCta(label: string, url: string | null): EdnaEvent['cta'] {
-  return {
-    label,
-    url,
-    type: 'tickets',
-    state: url ? 'active' : 'awaiting-url',
-  };
-}
-
 export const eventsPageContent: Record<
   Locale,
   {
@@ -185,7 +169,8 @@ export const eventsPageContent: Record<
             'Early access and a private Members’ Room with refreshments throughout the evening.',
         },
         detailUrl: null,
-        cta: ticketCta('Buy Tickets', eventTicketUrls.winterBall),
+        status: 'SOLD OUT',
+        cta: null,
       },
     ],
   },
@@ -294,7 +279,8 @@ export const eventsPageContent: Record<
             'Sisäänpääsy ennen muita vieraita sekä yksityinen jäsenhuone, jossa on tarjoiluja koko illan ajan.',
         },
         detailUrl: null,
-        cta: ticketCta('Osta liput', eventTicketUrls.winterBall),
+        status: 'LOPPUUNMYYTY',
+        cta: null,
       },
     ],
   },
